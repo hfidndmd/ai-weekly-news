@@ -108,7 +108,7 @@ feishu:
   #   FEISHU_APP_ID       - 飞书自建应用的 App ID
   #   FEISHU_APP_SECRET   - 飞书自建应用的 App Secret
   #   FEISHU_CHAT_ID      - 目标群聊的 chat_id
-  max_items_per_category: 8   # 每个分类最多展示多少条
+  max_card_size_kb: 28  # 单张卡片最大 KB，超出则拆分为多条消息
   show_summary: true          # 是否显示摘要
 
 # 通用设置

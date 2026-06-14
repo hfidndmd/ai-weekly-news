@@ -153,7 +153,8 @@ def main():
         app_id=app_id,
         app_secret=app_secret,
         chat_id=chat_id,
-        max_items_per_category=feishu_config.get("max_items_per_category", 8),
+        max_card_size_kb=feishu_config.get("max_card_size_kb", 28),
+        show_summary=feishu_config.get("show_summary", True),
     )
 
     # 统计有多少个不同的数据源贡献了内容
