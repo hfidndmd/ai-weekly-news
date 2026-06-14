@@ -1,0 +1,118 @@
+# ╔══════════════════════════════════════════════════════════╗
+# ║        AI Weekly News - 数据源配置                      ║
+# ║  你可以随时增删 RSS 源，脚本会自动识别                   ║
+# ╚══════════════════════════════════════════════════════════╝
+
+rss_sources:
+  # --- 国际 AI 官方博客 ---
+  - name: "OpenAI Blog"
+    url: "https://openai.com/blog/rss.xml"
+    category: "industry"
+    language: "en"
+
+  - name: "Google AI Blog"
+    url: "https://blog.google/technology/ai/rss/"
+    category: "industry"
+    language: "en"
+
+  - name: "Hugging Face Blog"
+    url: "https://huggingface.co/blog/feed.xml"
+    category: "opensource"
+    language: "en"
+
+  - name: "Anthropic Research"
+    url: "https://www.anthropic.com/research/rss.xml"
+    category: "industry"
+    language: "en"
+
+  - name: "Meta AI Blog"
+    url: "https://ai.meta.com/blog/rss/"
+    category: "industry"
+    language: "en"
+
+  - name: "Microsoft AI Blog"
+    url: "https://blogs.microsoft.com/ai/feed/"
+    category: "industry"
+    language: "en"
+
+  - name: "NVIDIA AI Blog"
+    url: "https://blogs.nvidia.com/feed/"
+    category: "industry"
+    language: "en"
+
+  - name: "DeepMind Blog"
+    url: "https://deepmind.google/blog/rss.xml"
+    category: "research"
+    language: "en"
+
+  # --- 中文 AI 媒体 ---
+  - name: "机器之心"
+    url: "https://www.jiqizhixin.com/rss"
+    category: "media"
+    language: "zh"
+
+  - name: "量子位"
+    url: "https://www.qbitai.com/feed"
+    category: "media"
+    language: "zh"
+
+  # --- 科技媒体 ---
+  - name: "MIT Technology Review - AI"
+    url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+    category: "media"
+    language: "en"
+
+  - name: "The Verge - AI"
+    url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    category: "media"
+    language: "en"
+
+hackernews:
+  enabled: true
+  # 抓取与 AI 相关的热门帖子，用关键词匹配标题
+  keywords:
+    - "AI"
+    - "GPT"
+    - "LLM"
+    - "machine learning"
+    - "deep learning"
+    - "neural network"
+    - "transformer"
+    - "diffusion"
+    - "OpenAI"
+    - "Anthropic"
+    - "Claude"
+    - "Gemini"
+    - "Llama"
+    - "Mistral"
+    - "fine-tuning"
+    - "RAG"
+    - "agent"
+  min_score: 50      # 最低分数过滤，避免低质量内容
+  max_items: 15       # 最多取多少条
+
+arxiv:
+  enabled: true
+  # arXiv 的 AI 相关分类
+  categories:
+    - "cs.AI"         # Artificial Intelligence
+    - "cs.LG"         # Machine Learning
+    - "cs.CL"         # Computation and Language (NLP)
+    - "cs.CV"         # Computer Vision
+  max_results: 10      # 每个分类最多取多少篇
+  sort_by: "submittedDate"  # 按提交时间排序
+
+# 飞书推送配置（自建应用方式）
+feishu:
+  # ⚠️ 所有凭证通过环境变量传入，不在此处配置：
+  #   FEISHU_APP_ID       - 飞书自建应用的 App ID
+  #   FEISHU_APP_SECRET   - 飞书自建应用的 App Secret
+  #   FEISHU_CHAT_ID      - 目标群聊的 chat_id
+  max_items_per_category: 8   # 每个分类最多展示多少条
+  show_summary: true          # 是否显示摘要
+
+# 通用设置
+settings:
+  lookback_days: 7                    # 抓取过去多少天的内容
+  timezone: "Asia/Shanghai"           # 时区
+  dedup_by: "title"                   # 去重依据：title 或 url

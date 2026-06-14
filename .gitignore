@@ -1,0 +1,48 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# 虚拟环境
+venv/
+venv_*/
+.venv/
+env/
+.env
+*.env.local
+
+# IDE 配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 分发/打包
+dist/
+build/
+*.egg-info/
+*.egg
+
+# 日志文件
+*.log
+logs/
+
+# 测试
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+
+# 配置文件（不要提交实际密钥，config.yaml 模板可以提交）
+# .env 文件不要提交
+.env
+.env.*

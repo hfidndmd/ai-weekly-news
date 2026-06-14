@@ -1,0 +1,6 @@
+# AI Weekly News - Python 依赖
+# 仅使用 feedparser 和 PyYAML 两个第三方库，
+# HTTP 请求使用标准库 urllib，减少外部依赖
+
+feedparser==6.0.11
+PyYAML==6.0.2
