@@ -1,72 +1,126 @@
 # ╔══════════════════════════════════════════════════════════╗
 # ║        AI Weekly News - 数据源配置                      ║
-# ║  你可以随时增删 RSS 源，脚本会自动识别                   ║
+# ║  你可以随时增删数据源，脚本会自动识别                    ║
+# ║                                                        ║
+# ║  type: "rss"  → RSS/Atom feed（默认）                   ║
+# ║  type: "html" → HTML 页面抓取（无 RSS 时使用）           ║
+# ║                                                        ║
+# ║  每个源可选配置：                                        ║
+# ║    enabled: true/false      是否启用                     ║
+# ║    fallback_enabled: true    RSS 失败时降级到 HTML        ║
+# ║    fallback_urls: []        备用 URL 列表                ║
 # ╚══════════════════════════════════════════════════════════╝
 
-rss_sources:
-  # --- 国际 AI 官方博客 ---
-  - name: "OpenAI Blog"
-    url: "https://openai.com/blog/rss.xml"
-    category: "industry"
-    language: "en"
+sources:
+  rss:
+    # === 国际 AI 官方博客（RSS/Atom）===
 
-  - name: "Google AI Blog"
-    url: "https://blog.google/technology/ai/rss/"
-    category: "industry"
-    language: "en"
+    - name: "OpenAI Blog"
+      url: "https://openai.com/blog/rss.xml"
+      type: "rss"
+      category: "industry"
+      language: "en"
+      enabled: true
+      fallback_enabled: false
 
-  - name: "Hugging Face Blog"
-    url: "https://huggingface.co/blog/feed.xml"
-    category: "opensource"
-    language: "en"
+    - name: "Google AI Blog"
+      url: "https://blog.google/technology/ai/rss/"
+      type: "rss"
+      category: "industry"
+      language: "en"
+      enabled: true
+      fallback_enabled: false
 
-  - name: "Anthropic Research"
-    url: "https://www.anthropic.com/research/rss.xml"
-    category: "industry"
-    language: "en"
+    - name: "Hugging Face Blog"
+      url: "https://huggingface.co/blog/feed.xml"
+      type: "rss"
+      category: "opensource"
+      language: "en"
+      enabled: true
+      fallback_enabled: false
 
-  - name: "Meta AI Blog"
-    url: "https://ai.meta.com/blog/rss/"
-    category: "industry"
-    language: "en"
+    - name: "DeepMind Blog"
+      url: "https://deepmind.google/blog/rss.xml"
+      type: "rss"
+      category: "research"
+      language: "en"
+      enabled: true
+      fallback_enabled: false
 
-  - name: "Microsoft AI Blog"
-    url: "https://blogs.microsoft.com/ai/feed/"
-    category: "industry"
-    language: "en"
+    - name: "Microsoft AI Blog"
+      url: "https://blogs.microsoft.com/ai/feed/"
+      type: "rss"
+      category: "industry"
+      language: "en"
+      enabled: true
+      fallback_enabled: false
 
-  - name: "NVIDIA AI Blog"
-    url: "https://blogs.nvidia.com/feed/"
-    category: "industry"
-    language: "en"
+    - name: "NVIDIA AI Blog"
+      url: "https://blogs.nvidia.com/feed/"
+      type: "rss"
+      category: "industry"
+      language: "en"
+      enabled: true
+      fallback_enabled: false
 
-  - name: "DeepMind Blog"
-    url: "https://deepmind.google/blog/rss.xml"
-    category: "research"
-    language: "en"
+    # === 科技媒体（RSS）===
 
-  # --- 中文 AI 媒体 ---
-  - name: "机器之心"
-    url: "https://www.jiqizhixin.com/rss"
-    category: "media"
-    language: "zh"
+    - name: "MIT Technology Review - AI"
+      url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+      type: "rss"
+      category: "media"
+      language: "en"
+      enabled: true
+      fallback_enabled: false
 
-  - name: "量子位"
-    url: "https://www.qbitai.com/feed"
-    category: "media"
-    language: "zh"
+    - name: "The Verge - AI"
+      url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+      type: "rss"
+      category: "media"
+      language: "en"
+      enabled: true
+      fallback_enabled: false
 
-  # --- 科技媒体 ---
-  - name: "MIT Technology Review - AI"
-    url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
-    category: "media"
-    language: "en"
+    # === 中文 AI 媒体 ===
 
-  - name: "The Verge - AI"
-    url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
-    category: "media"
-    language: "en"
+    - name: "量子位"
+      url: "https://www.qbitai.com/feed"
+      type: "rss"
+      category: "media"
+      language: "zh"
+      enabled: true
+      fallback_enabled: false
 
+    # === HTML 抓取源（无稳定 RSS，从页面抽取）===
+
+    - name: "Anthropic Research"
+      url: "https://www.anthropic.com/research"
+      type: "html"
+      category: "research"
+      language: "en"
+      enabled: true
+      fallback_enabled: false
+
+    - name: "Meta AI Blog"
+      url: "https://ai.meta.com/blog/"
+      type: "html"
+      category: "industry"
+      language: "en"
+      enabled: true
+      fallback_enabled: false
+
+    - name: "机器之心"
+      url: "https://www.jiqizhixin.com/"
+      type: "html"
+      category: "media"
+      language: "zh"
+      enabled: true
+      fallback_enabled: false
+      fallback_urls: []
+
+# ═══════════════════════════════════════════
+# Hacker News 配置
+# ═══════════════════════════════════════════
 hackernews:
   enabled: true
   # 抓取与 AI 相关的热门帖子，用关键词匹配标题
@@ -91,6 +145,9 @@ hackernews:
   min_score: 50      # 最低分数过滤，避免低质量内容
   max_items: 15       # 最多取多少条
 
+# ═══════════════════════════════════════════
+# arXiv 配置
+# ═══════════════════════════════════════════
 arxiv:
   enabled: true
   # arXiv 的 AI 相关分类
@@ -102,17 +159,22 @@ arxiv:
   max_results: 10      # 每个分类最多取多少篇
   sort_by: "submittedDate"  # 按提交时间排序
 
+# ═══════════════════════════════════════════
 # 飞书推送配置（自建应用方式）
+# ═══════════════════════════════════════════
 feishu:
   # ⚠️ 所有凭证通过环境变量传入，不在此处配置：
   #   FEISHU_APP_ID       - 飞书自建应用的 App ID
   #   FEISHU_APP_SECRET   - 飞书自建应用的 App Secret
   #   FEISHU_CHAT_ID      - 目标群聊的 chat_id
-  max_card_size_kb: 28  # 单张卡片最大 KB，超出则拆分为多条消息
-  show_summary: true          # 是否显示摘要
+  max_card_size_kb: 28          # 单张卡片最大 KB，超出则拆分为多条消息
+  show_summary: true             # 是否显示摘要
+  show_explicit_url: true        # 是否在卡片中显式展示 URL（确保 AI 可复制）
 
+# ═══════════════════════════════════════════
 # 通用设置
+# ═══════════════════════════════════════════
 settings:
-  lookback_days: 7                    # 抓取过去多少天的内容
-  timezone: "Asia/Shanghai"           # 时区
-  dedup_by: "title"                   # 去重依据：title 或 url
+  lookback_days: 7                     # 抓取过去多少天的内容
+  timezone: "Asia/Shanghai"            # 时区
+  dedup_by: "title"                    # 去重依据：title 或 url

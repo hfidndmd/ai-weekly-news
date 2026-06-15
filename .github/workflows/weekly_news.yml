@@ -47,3 +47,29 @@ jobs:
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
           FEISHU_CHAT_ID: ${{ secrets.FEISHU_CHAT_ID }}
         run: python -m src.main
+
+      # ── 5. 运行 Feed 健康检查 ──
+      - name: 🔍 Run Feed Health Check
+        if: always()
+        continue-on-error: true
+        run: python scripts/check_feeds.py
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+
+      # ── 6. 上传 AI 可读 JSON ──
+      - name: 📤 Upload AI-readable news JSON
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-weekly-news-json
+          path: dist/ai_weekly_news.json
+          if-no-files-found: warn
+
+      # ── 7. 上传 Feed 健康报告 ──
+      - name: 📤 Upload feed health report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: feed-health-report
+          path: dist/feed_health_report.json
+          if-no-files-found: warn

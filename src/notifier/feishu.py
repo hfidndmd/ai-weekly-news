@@ -32,6 +32,7 @@ class FeishuNotifier:
         chat_id: str,
         max_card_size_kb: int = 28,
         show_summary: bool = True,
+        show_explicit_url: bool = True,
     ):
         """
         Args:
@@ -40,12 +41,14 @@ class FeishuNotifier:
             chat_id: 目标群聊的 chat_id
             max_card_size_kb: 单张卡片最大 KB，超出则拆分为多条消息
             show_summary: 是否显示摘要（预留）
+            show_explicit_url: 是否在卡片中显式展示 URL
         """
         self.app_id = app_id
         self.app_secret = app_secret
         self.chat_id = chat_id
         self.max_card_size_kb = max_card_size_kb
         self.show_summary = show_summary
+        self.show_explicit_url = show_explicit_url
 
     # ───────────────────── 公开接口 ─────────────────────
 
@@ -443,6 +446,9 @@ class FeishuNotifier:
         for item in items:
             lang_flag = "🇨🇳" if item.language == "zh" else "🌐"
             line = f"{lang_flag} [{item.title}]({item.url})  `{item.source}`"
+            # 显式显示 URL，确保 AI 可复制
+            if self.show_explicit_url:
+                line += f"\n🔗 {item.url}"
             lines.append(line)
 
         elements.append({
